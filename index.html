@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f5">
+    <title>İyi ki Doğdun Sıla ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <main class="page">
+
+        <div class="topline">
+            BUGÜN TAMAMEN SENİN GÜNÜN ✨
+        </div>
+
+        <section class="hero">
+
+            <div class="heart">♥</div>
+
+            <p class="eyebrow">
+                Dünyanın en güzel insanına...
+            </p>
+
+            <h1>
+                İyi ki doğdun,<br>
+                <span>Sıla'm!</span>
+            </h1>
+
+            <p class="intro">
+                Bugün takvimde sıradan bir gün değil.
+                Çünkü bugün, benim dünyamı güzelleştiren
+                insanın doğduğu gün.
+            </p>
+
+            <!-- CANLI SAAT -->
+            <div class="clock-card">
+
+                <span class="clock-label">
+                    ŞU ANIN EN GÜZEL ŞEYİ:
+                </span>
+
+                <strong id="clock">00:00:00</strong>
+
+                <span class="clock-caption">
+                    SENİ DÜŞÜNDÜĞÜM HER AN ÇOK GÜZEL ❤️
+                </span>
+
+                <span class="date" id="today"></span>
+
+            </div>
+
+            <!-- İLTİFAT ALANI -->
+            <div class="compliment-card">
+
+                <div class="sparkle">✦ ✧ ✦</div>
+
+                <p class="small-title">
+                    SANA KÜÇÜK BİR HATIRLATMA
+                </p>
+
+                <p id="compliment">
+                    Gülüşün, en güzel günümün bile
+                    en güzel detayı.
+                </p>
+
+                <button id="complimentBtn" type="button">
+                    <span>Bir güzel söz daha</span>
+                    <span class="button-heart">♥</span>
+                </button>
+
+                <p class="counter" id="counter">
+                    Sana söyleyecek 100 güzel sözüm var…
+                </p>
+
+            </div>
+
+            <p class="ending">
+                Dileğim, yeni yaşında yüzünden
+                gülümsemenin hiç eksik olmaması.
+                İyi ki varsın, iyi ki benimlesin.
+                <span>❤️</span>
+            </p>
+
+        </section>
+
+        <footer>
+            SEVGİMLE, YALNIZCA SANA ÖZEL 💌
+        </footer>
+
+    </main>
+
+    <script>
+
+        // 100 FARKLI İLTİFAT
+
+        const compliments = [
+            "Gülüşün, en güzel günümün bile en güzel detayı.",
+            "Sen benim en sevdiğim tesadüf, en güzel iyi ki'msin.",
+            "Gözlerine baktığımda bütün güzel şeyleri görüyorum.",
+            "Dünyanın en güzel manzarası, senin mutlu olduğun an.",
+            "Sesin, günün en sevdiğim melodisi.",
+            "Sen gülünce sanki her şey biraz daha güzel oluyor.",
+            "Kalbinin güzelliği yüzüne yansımış.",
+            "Yanımdayken zamanın nasıl geçtiğini anlamıyorum.",
+            "Seninle sıradan bir gün bile unutulmaz oluyor.",
+            "İyi ki bu dünyaya gelmişsin, Sıla'm.",
+            "Bir gülüşün bütün yorgunluğumu unutturabilir.",
+            "Senin yanında kendimin en güzel hâlini buluyorum.",
+            "Güzelliğin sadece yüzünde değil, ruhunun her köşesinde.",
+            "En sevdiğim yer, senin yanın.",
+            "Sen benim günümün en güzel haberi gibisin.",
+            "Bakışlarında kaybolmak, hiç bulmak istemediğim bir yol.",
+            "Seninle hayat daha renkli, daha anlamlı.",
+            "Biricik olmanın ne demek olduğunu bana sen öğrettin.",
+            "Dünyada milyonlarca insan var ama benim gözüm hep seni arıyor.",
+            "Senin mutluluğun benim en güzel dileğim.",
+            "Gülüşünü bir ömür izleyebilirim.",
+            "İçimi ısıtan en güzel şey, varlığın.",
+            "Seninle konuşmak bile kalbime iyi geliyor.",
+            "Her hâlinle çok güzelsin; özellikle kendin olduğunda.",
+            "Sen benim en tatlı heyecanımsın.",
+            "Kalbimin en güzel köşesi sana ait.",
+            "Bir günün en güzel anı, senden gelen bir mesaj olabilir.",
+            "Senin enerjin girdiğin her yeri güzelleştiriyor.",
+            "Gözlerin, anlatmaya kelimelerin yetmediği bir güzellikte.",
+            "Seninle kurduğum hayaller bile çok güzel.",
+            "Varlığın, hayatıma verilmiş en güzel hediyelerden biri.",
+            "Senin yanında sessizlik bile huzur dolu.",
+            "Ne zaman gülümsesen, dünyam aydınlanıyor.",
+            "Sen sadece güzel değilsin; güzelliğin tanımını değiştiriyorsun.",
+            "İyi ki yollarımız kesişmiş.",
+            "Senin kalbin kadar güzel bir dünya olsun yeni yaşında.",
+            "En güzel hikâyemin en güzel karakterisin.",
+            "Sana her baktığımda yeniden hayran kalıyorum.",
+            "Seninle her şey daha kolay, daha keyifli.",
+            "Güzelliğine alışmak mümkün değil.",
+            "Hayatımın en güzel renklerinden biri sensin.",
+            "Senin adın bile yüzümde bir gülümseme oluşturuyor.",
+            "Dünyanın bütün çiçekleri senin kadar zarif olamaz.",
+            "Seninle geçen dakikalar bile kalbimde iz bırakıyor.",
+            "İçtenliğin, güzelliğinden bile daha büyüleyici.",
+            "Sen benim en güzel şansımsın.",
+            "Bir dilek hakkım olsa yine seni tanımayı dilerdim.",
+            "Senin olduğun yerde umut hep var.",
+            "Gözlerin yıldızlardan rol çalmış gibi.",
+            "Seninle hayatın küçük şeyleri bile büyük mutluluk.",
+            "Her gün seni tanıdığım için biraz daha şükrediyorum.",
+            "Senin gülüşün için binlerce güzel cümle kurabilirim.",
+            "Duruşun, zarafetin ve kalbin… Hepsi ayrı güzel.",
+            "Sen benim en sevdiğim düşüncemsin.",
+            "Yanımda olmasan bile aklımın en güzel yerindesin.",
+            "Seninle bir ömür, en güzel macera olurdu.",
+            "Kalbinin güzelliği hiç solmasın.",
+            "Senin kadar özel birine sıradan sözler yetmez.",
+            "Bana göre güzellik, senin adınla başlıyor.",
+            "Senin kahkahan en sevdiğim seslerden biri.",
+            "Her yaşın sana sağlık, huzur ve mutluluk getirsin.",
+            "Seninle tanıştığım gün, hayatımın güzel dönüm noktalarından biri.",
+            "Dünyamda olduğun için her şey daha anlamlı.",
+            "Senin yanında kalbim evinde gibi hissediyor.",
+            "Güzelliğin fotoğraflara sığmayacak kadar gerçek.",
+            "Sen, iyi ki'lerimin en büyüğüsün.",
+            "Bazen tek ihtiyacım olan şey senin sesini duymak.",
+            "Senin gibi bir kalbe denk gelmek büyük şans.",
+            "Her şeyin en güzelini hak ediyorsun.",
+            "Bir tebessümün, koca bir günü güzelleştirmeye yeter.",
+            "Seninle geçen her an, saklamak istediğim bir anı.",
+            "Hayat sana hep kalbin kadar güzel davransın.",
+            "Sen benim en güzel huzurumsun.",
+            "Sana baktığımda geleceğe umutla bakıyorum.",
+            "İçindeki ışık hiç sönmesin.",
+            "Senin varlığın bile başlı başına bir mutluluk.",
+            "Dünyanın en güzel iyi ki'si sensin.",
+            "Seninle her mevsim bahar gibi.",
+            "Gözlerin kadar hayallerin de ışıl ışıl olsun.",
+            "Sana sarılmak, bütün telaşlara kısa bir mola gibi.",
+            "Senin sevgin, günlerime güzellik katıyor.",
+            "Her zaman kendin kadar güzel şeylerle karşılaş.",
+            "Seninle daha çok gülmek, daha çok anı biriktirmek istiyorum.",
+            "Güzelliğin kadar güçlü ve özel bir kalbin var.",
+            "Sen benim en sevdiğim mucizesin.",
+            "Dilerim yeni yaşın sana hayal ettiğinden de fazlasını getirir.",
+            "Senin olduğun her yer biraz daha ev gibi.",
+            "Hayatımda olduğun için çok mutluyum.",
+            "Sana duyduğum hayranlık her gün yeniden büyüyor.",
+            "Seninle en basit an bile kıymetli.",
+            "Dünyaya geldiğin gün, dünya biraz daha güzelleşmiş.",
+            "Senin kadar güzel bir kalbe güzel bir ömür yakışır.",
+            "Her sabah yüzünü güldürecek sebeplerin olsun.",
+            "Sen benim kalbimin en tatlı köşesisin.",
+            "Ne olursa olsun, kendindeki güzelliği hiç unutma.",
+            "Seninle daha nice güzel yaşlara, nice güzel anılara.",
+            "Bugün pastandaki mumlar kadar dileğin, yıldızlar kadar mutluluğun olsun.",
+            "İyi ki doğdun Sıla. Seni tanımak hayatımın en güzel hediyelerinden biri."
+        ];
+
+
+        // CANLI SAAT
+
+        const clock = document.getElementById("clock");
+        const today = document.getElementById("today");
+
+        function updateClock() {
+
+            const now = new Date();
+
+            clock.textContent = now.toLocaleTimeString("tr-TR", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            today.textContent = now.toLocaleDateString("tr-TR", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+
+        // İLTİFAT BUTONU
+
+        let remaining = [...compliments];
+
+        let shown = 0;
+
+        const complimentText =
+            document.getElementById("compliment");
+
+        const counter =
+            document.getElementById("counter");
+
+        const button =
+            document.getElementById("complimentBtn");
+
+
+        button.addEventListener("click", () => {
+
+            // 100 iltifat bittiyse yeniden başlat
+
+            if (remaining.length === 0) {
+
+                remaining = [...compliments];
+
+                shown = 0;
+
+            }
+
+            // Rastgele iltifat seç
+
+            const index = Math.floor(
+                Math.random() * remaining.length
+            );
+
+            const [next] = remaining.splice(index, 1);
+
+            // Animasyonu yeniden çalıştır
+
+            complimentText.classList.remove("pop");
+
+            void complimentText.offsetWidth;
+
+            complimentText.textContent = next;
+
+            complimentText.classList.add("pop");
+
+            shown++;
+
+            // Sayaç güncelle
+
+            counter.textContent = shown === 100
+                ? "100 güzel sözün hepsini okudun… Ama sana söyleyeceklerim hiç bitmez. ❤️"
+                : `${shown} / 100 güzel söz`;
+
+            // Buton yazısını güncelle
+
+            button.querySelector("span:first-child").textContent =
+                shown === 100
+                    ? "Yeniden okumaya başla"
+                    : "Bir güzel söz daha";
+
+        });
+
+    </script>
+
+</body>
+</html>

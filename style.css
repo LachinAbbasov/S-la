@@ -1,0 +1,410 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --ink: #522d42;
+    --muted: #956d81;
+    --pink: #e96b9b;
+    --deep: #c64c7d;
+    --cream: #fffafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            #ffe0eb 0,
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 90% 80%,
+            #f8d9e8 0,
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #fff8fb,
+            #fff0f5 55%,
+            #fff9fc
+        );
+
+    overflow-x: hidden;
+}
+
+/* ARKA PLAN IŞIKLARI */
+
+.glow {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: .35;
+    pointer-events: none;
+}
+
+.glow-one {
+    background: #ff9fbe;
+    top: 8%;
+    left: -130px;
+}
+
+.glow-two {
+    background: #d9a7ef;
+    right: -140px;
+    bottom: 4%;
+}
+
+/* ANA SAYFA */
+
+.page {
+    position: relative;
+    width: min(100% - 32px, 760px);
+    margin: 0 auto;
+    padding: 34px 0 24px;
+    text-align: center;
+}
+
+/* ÜST YAZI */
+
+.topline {
+    display: inline-block;
+    padding: 9px 16px;
+
+    border: 1px solid #f4c7d8;
+    border-radius: 99px;
+
+    color: #b65b80;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+
+    background: #ffffff9c;
+}
+
+/* BAŞLIK ALANI */
+
+.hero {
+    padding: 35px 0 0;
+}
+
+.heart {
+    color: var(--pink);
+    font-size: 35px;
+    line-height: 1;
+
+    text-shadow: 0 8px 25px #e96b9b55;
+
+    animation: heartbeat 1.8s infinite;
+}
+
+.eyebrow {
+    margin: 19px 0 9px;
+
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1.1px;
+}
+
+h1 {
+    margin: 0;
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: clamp(48px, 10vw, 82px);
+    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: var(--deep);
+    font-style: italic;
+}
+
+/* AÇIKLAMA */
+
+.intro {
+    max-width: 510px;
+    margin: 19px auto 27px;
+
+    color: #896779;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* SAAT KARTI */
+
+.clock-card,
+.compliment-card {
+    width: min(100%, 570px);
+    margin: 0 auto;
+
+    border: 1px solid #f4d5e1;
+    border-radius: 25px;
+
+    background: #ffffffb8;
+
+    box-shadow: 0 18px 55px #a94e7420;
+
+    backdrop-filter: blur(12px);
+}
+
+.clock-card {
+    padding: 21px 18px 19px;
+}
+
+.clock-label,
+.clock-caption,
+.small-title {
+    display: block;
+
+    color: #a77a90;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+#clock {
+    display: block;
+
+    margin: 7px 0 4px;
+
+    color: #c65382;
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: clamp(36px, 8vw, 52px);
+
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: 3px;
+}
+
+.clock-caption {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+}
+
+.date {
+    display: block;
+
+    margin-top: 12px;
+
+    color: #9e8291;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+/* İLTİFAT KARTI */
+
+.compliment-card {
+    position: relative;
+
+    margin-top: 19px;
+    padding: 27px 24px 22px;
+}
+
+.sparkle {
+    color: #e8a0bb;
+    font-size: 18px;
+    letter-spacing: 8px;
+}
+
+.small-title {
+    margin: 10px 0 15px;
+}
+
+#compliment {
+    min-height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 19px;
+
+    max-width: 440px;
+
+    color: #75465f;
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: clamp(20px, 4.5vw, 27px);
+
+    line-height: 1.45;
+}
+
+/* İLTİFAT ANİMASYONU */
+
+#compliment.pop {
+    animation: appear .42s ease;
+}
+
+/* BUTON */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    min-height: 48px;
+    padding: 0 23px;
+
+    border: 0;
+    border-radius: 99px;
+
+    color: white;
+
+    background: linear-gradient(
+        110deg,
+        #e978a2,
+        #c84e80
+    );
+
+    box-shadow: 0 9px 22px #cf5a8a45;
+
+    font: 700 13px 'DM Sans', sans-serif;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 13px 26px #cf5a8a55;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #efacc5;
+    outline-offset: 4px;
+}
+
+.button-heart {
+    font-size: 16px;
+}
+
+/* İLTİFAT SAYACI */
+
+.counter {
+    margin: 13px 0 0;
+
+    color: #b18a9d;
+
+    font-size: 10px;
+    letter-spacing: .4px;
+}
+
+/* ALT MESAJ */
+
+.ending {
+    max-width: 530px;
+
+    margin: 28px auto 0;
+
+    color: #896779;
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.ending span {
+    color: var(--pink);
+}
+
+/* ALT BÖLÜM */
+
+footer {
+    margin-top: 35px;
+
+    color: #b58da1;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* KALP ANİMASYONU */
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    12% {
+        transform: scale(1.15);
+    }
+
+    24% {
+        transform: scale(1);
+    }
+
+    36% {
+        transform: scale(1.1);
+    }
+
+}
+
+/* İLTİFAT GEÇİŞ ANİMASYONU */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* TELEFON UYUMLULUĞU */
+
+@media (max-width: 480px) {
+
+    .page {
+        padding-top: 22px;
+    }
+
+    .hero {
+        padding-top: 28px;
+    }
+
+    .intro {
+        font-size: 14px;
+    }
+
+    .compliment-card {
+        padding: 24px 17px 20px;
+    }
+
+    .ending {
+        font-size: 16px;
+    }
+
+}
